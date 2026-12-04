@@ -108,12 +108,14 @@ namespace PetShopCatalog.Service
             if (index < 0 || index >= values.Count)
             {
                 Console.WriteLine("Invalid index.");
+                Console.ReadLine();
                 return;
             }
 
             // Confirmação simples e remoção do item selecionado
             Console.WriteLine($"{values[index].Name} removed successfully!");
             values.RemoveAt(index);
+            Console.ReadLine();
         }
 
         /// <summary>
