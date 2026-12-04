@@ -1,24 +1,26 @@
 ﻿using PetShopCatalog.Entities;
 using PetShopCatalog.Service;
-using System.Globalization;
 
 namespace PetShopCatalog
 {
     internal class Program
     {
-		 static void Main(string[] args)
+        static void Main(string[] args)
         {
+            List<IAnimal> animals = new List<IAnimal>();
+            Connection c = new Connection();
 
-            try
+            while (true)
             {
-                List<IAnimal> animals = new List<IAnimal>();
-                Connection c = new Connection();
-                while (true)
+                Console.Clear();
+                Console.WriteLine(c);
+
+                // O try fica dentro do loop: uma entrada inválida mostra o erro
+                // e volta ao menu, em vez de encerrar o programa.
+                try
                 {
-                    Console.Clear();
-                    Console.WriteLine(c);
-                    int choosl = int.Parse(Console.ReadLine());
-                    switch (choosl)
+                    int option = int.Parse(Console.ReadLine() ?? "");
+                    switch (option)
                     {
                         case 1:
                             Console.Clear();
@@ -35,42 +37,27 @@ namespace PetShopCatalog
                             Console.Clear();
                             c.RemoveAnimalByIndex(animals);
                             break;
+
                         case 9:
                             return;
+
+                        default:
+                            Console.WriteLine("Invalid option.");
+                            Console.ReadLine();
                             break;
                     }
                 }
-
+                catch (FormatException)
+                {
+                    Console.WriteLine("Invalid input: please enter a number.");
+                    Console.ReadLine();
+                }
+                catch (Exception m) when (m is IOException or ArgumentException)
+                {
+                    Console.WriteLine(m.Message);
+                    Console.ReadLine();
+                }
             }
-            catch (IOException m)
-            {
-                Console.WriteLine(m.Message);
-            }
-            catch (ApplicationException m)
-            {
-                Console.WriteLine(m.Message);
-            }
-            catch (FormatException m)
-            {
-                Console.WriteLine(m.Message);
-            }
-            catch (ArgumentNullException m)
-            {
-                Console.WriteLine(m.Message);
-            }
-            catch (ArgumentException m)
-            {
-                Console.WriteLine(m.Message);
-            }
-            catch (UnauthorizedAccessException m)
-            {
-                Console.WriteLine(m.Message);
-            }
-
         }
     }
 }
-
-
-
-       
